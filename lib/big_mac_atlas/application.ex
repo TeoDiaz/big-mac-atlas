@@ -11,9 +11,7 @@ defmodule BigMacAtlas.Application do
       BigMacAtlasWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:big_mac_atlas, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: BigMacAtlas.PubSub},
-      # Start a worker by calling: BigMacAtlas.Worker.start_link(arg)
-      # {BigMacAtlas.Worker, arg},
-      # Start to serve requests, typically the last entry
+      BigMacAtlas.DataLoader,
       BigMacAtlasWeb.Endpoint
     ]
 
