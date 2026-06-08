@@ -1,0 +1,6 @@
+#!/bin/sh
+# Docker entrypoint: starts the Phoenix server
+set -eu
+
+export PHX_SERVER=true
+exec /app/bin/big_mac_atlas start
