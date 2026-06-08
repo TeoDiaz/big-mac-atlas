@@ -17,7 +17,12 @@ defmodule BigMacAtlasWeb.Router do
   scope "/", BigMacAtlasWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", ExplorerLive, :index
+    live "/compare/:iso_a", CompareLive, :compare
+    live "/compare/:iso_a/:iso_b", CompareLive, :compare
+    live "/compare", CompareLive, :compare
+    live "/story", StoryLive, :index
+    get "/health", PageController, :health
   end
 
   # Other scopes may use custom stacks.
